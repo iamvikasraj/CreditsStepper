@@ -31,6 +31,10 @@ private enum StepperMetrics {
     static let creditMin: Int         = 0
     static let creditMax: Int         = 10_000
     static let pricePerCredit: Double = 0.015
+
+    // Strokes
+    static let strokeThin: CGFloat  = 0.5
+    static let strokeBevel: CGFloat = 3.5
 }
 
 // MARK: - Layout Scale Environment
@@ -168,7 +172,7 @@ struct CreditsStepperCard: View {
                 .fill(Token.Surface.stepper)
                 .overlay(
                     RoundedRectangle(cornerRadius: StepperMetrics.stepperCornerRadius * layoutScale, style: .continuous)
-                        .stroke(Token.Surface.border, lineWidth: 1)
+                        .stroke(Token.Surface.border, lineWidth: StepperMetrics.strokeThin)
                 )
         )
         .buttonStyle(.plain)
@@ -197,7 +201,7 @@ private struct CardContainer<Content: View>: View {
             .overlay(
                 RoundedRectangle(cornerRadius: StepperMetrics.cardCornerRadius * scale)
                     .inset(by: 0.5)
-                    .stroke(Color(red: 0.9, green: 0.9, blue: 0.9), lineWidth: 1)
+                    .stroke(Color(red: 0.9, green: 0.9, blue: 0.9), lineWidth: StepperMetrics.strokeThin)
             )
     }
 }
@@ -230,7 +234,7 @@ private struct StepperButton: View {
                     .overlay(
                         RoundedRectangle(cornerRadius: StepperMetrics.elementCornerRadius * scale, style: .continuous)
                             .inset(by: -0.5)
-                            .stroke(Token.Button.outerStroke, lineWidth: 1)
+                            .stroke(Token.Button.outerStroke, lineWidth: StepperMetrics.strokeThin)
                     )
 
                 // Layer 2: inner bevel — four gradient strokes
@@ -248,7 +252,7 @@ private struct StepperButton: View {
                                 startPoint: .leading,
                                 endPoint: .trailing
                             ),
-                            lineWidth: 3
+                            lineWidth: StepperMetrics.strokeBevel
                         )
                         .blendMode(.darken)
 
@@ -265,7 +269,7 @@ private struct StepperButton: View {
                                 startPoint: .trailing,
                                 endPoint: .leading
                             ),
-                            lineWidth: 3
+                            lineWidth: StepperMetrics.strokeBevel
                         )
                         .blendMode(.darken)
 
@@ -281,7 +285,7 @@ private struct StepperButton: View {
                                 startPoint: .top,
                                 endPoint: .bottom
                             ),
-                            lineWidth: 3
+                            lineWidth: StepperMetrics.strokeBevel
                         )
                         .blendMode(.normal)
 
@@ -297,7 +301,7 @@ private struct StepperButton: View {
                                 startPoint: .bottom,
                                 endPoint: .top
                             ),
-                            lineWidth: 3
+                            lineWidth: StepperMetrics.strokeBevel
                         )
                         .blendMode(.normal)
                 }
@@ -364,7 +368,7 @@ private struct ValuePill: View {
                 .fill(Token.Surface.pill)
                 .overlay(
                     RoundedRectangle(cornerRadius: StepperMetrics.elementCornerRadius * scale, style: .continuous)
-                        .stroke(Token.Surface.border, lineWidth: 1)
+                        .stroke(Token.Surface.border, lineWidth: StepperMetrics.strokeThin)
                 )
 
             Text(text)
